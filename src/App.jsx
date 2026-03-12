@@ -208,26 +208,28 @@ const App = () => {
               {/* Major Numbers Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
                 <div className="p-6 md:p-12 rounded-[24px] md:rounded-[40px] shadow-2xl border transition-all duration-500" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
-                  <p className="text-[10px] md:text-xs font-bold mb-4 md:mb-6" style={{ color: colors.textSecondary }}>Средняя ежемесячная выручка (3 мес)</p>
+                  <p className="text-[10px] md:text-xs font-bold mb-4 md:mb-6" style={{ color: colors.textSecondary }}>Какая средняя ежемесячная выручка проекта за последние 3 месяца?</p>
                   <div className="text-4xl md:text-7xl font-black text-white tracking-tighter">100 000 <span className="text-xl md:text-2xl font-bold tracking-normal ml-2" style={{ color: colors.textMuted }}>₽</span></div>
+                  <p className="text-[10px] mt-4 font-bold opacity-30">1 response</p>
                 </div>
                 <div className="p-6 md:p-12 rounded-[24px] md:rounded-[40px] shadow-2xl border transition-all duration-500" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
-                  <p className="text-[10px] md:text-xs font-bold mb-4 md:mb-6" style={{ color: colors.textSecondary }}>Средняя ежемесячная прибыль (3 мес)</p>
+                  <p className="text-[10px] md:text-xs font-bold mb-4 md:mb-6" style={{ color: colors.textSecondary }}>Какая средняя ежемесячная чистая прибыль проекта за последние 3 месяца?</p>
                   <div className="text-4xl md:text-7xl font-black tracking-tighter" style={{ color: colors.primary }}>50 000 <span className="text-xl md:text-2xl font-bold tracking-normal ml-2 opacity-40">₽</span></div>
+                  <p className="text-[10px] mt-4 font-bold opacity-30">1 response</p>
                 </div>
               </div>
 
               {/* Strategy Details */}
               <div className="grid grid-cols-1 gap-4 md:gap-6">
                 {[
-                  { q: "Кто ваш идеальный клиент?", a: "Бренд или агентство с оборотом 0,5-1млн/мес" },
-                  { q: "Основной канал продаж?", a: "Яндекс.Директ" },
-                  { q: "Цели на этот год?", a: "Оборот 150М, 3.000 брендов и 25.000 блогеров" },
-                  { q: "Ближайшая бизнес-задача?", a: "Отдел продаж, App блогера, Кабинет бренда" },
-                  { q: "Что тормозит рост?", a: "Слабые продажи, недоработанный продукт" },
-                  { q: "Риски проекта?", a: "Блокировки Telegram, YT, TikTok" },
-                  { q: "Идеальный результат от внедрения AI?", a: "Аудит канала и генерация сценариев" },
-                  { q: "AI в будущем?", a: "Авто-согласование заявок и интеграций" }
+                  { q: "Кто ваш идеальный клиент? Как долго он с вами работает и сколько платит?", a: "Бренд или агентство с оборотом на инфлюенс-маркетинг 0,5-1млн/мес" },
+                  { q: "Какой основной канал продаж вы используйте для привлечения клиентов?", a: "Яндекс.Директ" },
+                  { q: "Какие цели стоят перед проектом на этот год?", a: "Оборот 150.000млн, 3.000 брендов и 25.000 блогеров" },
+                  { q: "Какая главная бизнес-задача, которую проект должен решить в ближайшие 3-6 месяцев?", a: "Построить отдел продаж, качественно реализовать приложение для блогеров и кабинет для брендов, определить оптимальные каналы привлечения брендов, блогеров и агентств" },
+                  { q: "Что сейчас сильнее всего тормозит рост проекта? С какими трудностями сталкивайтесь на сегодняшний день?", a: "Слабые продажи, недоработанный продукт, изменения на рынке рекламы в России" },
+                  { q: "Какие риски вы видите, которые могут помешать достичь поставленных целей в этом году?", a: "Запрет телеграма, ютуба, тиктока" },
+                  { q: "Какой идеальный результат/изменение в метриках продукта вы хотите достичь внедряя AI - инструменты в работу с блогером? (Аудит канала и генерации сценариев из ТЗ, контекста/TOV блогера)", a: "Да, вот то что описано: Аудит канала и генерации сценариев из ТЗ, контекста/TOV блогера" },
+                  { q: "Помимо текущих инициатив, есть стратегически важные бизнес-процессы, которые вы хотите завязать/плотно связать с AI?", a: "Да, автоматическое согласование каналов и интеграции на освоении сравнения правил и требования задания с блогерской заявкой" }
                 ].map((item, idx) => (
                   <div key={idx} className="p-6 md:p-10 rounded-[24px] md:rounded-[32px] border transition-all" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
                     <div className="flex items-start gap-3 md:gap-4 mb-3 md:mb-4">
@@ -235,16 +237,20 @@ const App = () => {
                       <h5 className="text-[11px] md:text-sm font-bold leading-relaxed" style={{ color: colors.textSecondary }}>{item.q}</h5>
                     </div>
                     <p className="text-white font-bold text-lg md:text-2xl leading-tight tracking-tight pl-4.5 md:pl-6">{item.a}</p>
+                    <p className="text-[10px] mt-2 font-bold opacity-30 pl-4.5 md:pl-6">1 response</p>
                   </div>
                 ))}
 
                 <div className="p-6 md:p-10 rounded-[24px] md:rounded-[32px] border transition-all relative overflow-hidden" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
                   <div className="flex items-start gap-3 md:gap-4 mb-3 md:mb-4">
                     <div className="w-1.5 h-1.5 rounded-full mt-1.5 md:mt-2 shrink-0" style={{ backgroundColor: colors.primary }} />
-                    <h5 className="text-[11px] md:text-sm font-bold leading-relaxed pr-8 md:pr-12" style={{ color: colors.textSecondary }}>Стоимость AI на n8n?</h5>
+                    <h5 className="text-[11px] md:text-sm font-bold leading-relaxed pr-8 md:pr-12" style={{ color: colors.textSecondary }}>Сколько сейчас стоит AI-поддержка на n8n и сколько вы планируйте сократить расходов на нее при переходе на другую инфраструктуру?</h5>
                   </div>
                   <div className="flex justify-between items-center pl-4.5 md:pl-6">
-                    <p className="text-white font-bold text-lg md:text-2xl leading-tight tracking-tight">"Триальный период, далее $20 + токены"</p>
+                    <div>
+                      <p className="text-white font-bold text-lg md:text-2xl leading-tight tracking-tight">"Пока на триале, подписка будет $20, плюс за токены платить"</p>
+                      <p className="text-[10px] mt-2 font-bold opacity-30">1 response</p>
+                    </div>
                     <Cpu size={32} className="opacity-20 shrink-0 md:w-10 md:h-10" style={{ color: colors.primary }} />
                   </div>
                 </div>
@@ -266,7 +272,7 @@ const App = () => {
                   <div className="w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${colors.primary}15`, color: colors.primary }}>
                     <TrendingUp size={22} className="md:w-7 md:h-7" />
                   </div>
-                  <h3 className="text-xl md:text-3xl font-black tracking-tight">Разрыв масштаба: MVP vs Scaling</h3>
+                  <h3 className="text-xl md:text-3xl font-black tracking-tight flex items-center gap-2">MVP <span className="opacity-40 select-none">≠</span> Scaling</h3>
                 </div>
 
                 <div className="space-y-10 md:space-y-12 relative z-10">
@@ -327,7 +333,7 @@ const App = () => {
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 items-center">
                   <p className="text-sm md:text-lg leading-relaxed font-medium" style={{ color: colors.textSecondary }}>
-                    AI support — не приоритет на текущей стадии, так как работа над ним не приведет к кратному росту. Фокус должен быть на глубинных интервью.
+                    AI support - не является целевой и приоритетной инициативой, тк работа над проектом фактически не приведет к экономии ресурсов. Вместо этого на текущей стадии проекта реальное взаимодействие с целевыми группами проекта критически необходимо для формирования продуктового ядра
                   </p>
                   <div className="space-y-3 md:space-y-4">
                     <div className="flex items-start gap-3 md:gap-4 p-4 md:p-5 rounded-2xl border bg-red-900/5 border-red-900/20 text-red-500/60 line-through">
@@ -369,7 +375,7 @@ const App = () => {
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 items-center">
                   <p className="text-sm md:text-lg leading-relaxed font-medium" style={{ color: colors.textSecondary }}>
-                    Нужно понимание: как ИИ помогает ПЛАТЯЩЕМУ клиенту (Рекламодателю), а не только блогеру.
+                    Нужно понимание: как ИИ помогает платящему клиенту (Рекламодателю). Пока нет очевидной связи между функциями для блогера и успехом продукта.
                   </p>
                   <div className="p-6 md:p-8 rounded-2xl md:rounded-3xl flex items-center gap-4 md:gap-6 border" style={{ backgroundColor: colors.bg, borderColor: colors.border }}>
                     <div className="w-12 h-12 md:w-16 md:h-16 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: `${colors.primary}20`, color: colors.primary }}>
