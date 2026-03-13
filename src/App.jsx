@@ -13,7 +13,10 @@ import {
   X,
   Check,
   GitBranch,
-  Target
+  Target,
+  ShieldCheck,
+  Server,
+  Users
 } from 'lucide-react';
 
 const App = () => {
@@ -98,6 +101,23 @@ const App = () => {
             <div className="flex items-center gap-4"><TrendingUp size={18} /> Роадмап</div>
             <Lock size={14} className="opacity-50" />
           </button>
+
+          <div className="h-px my-6" style={{ backgroundColor: colors.border }} />
+
+          <div className="px-5 py-2">
+            <p className="text-[10px] font-black uppercase tracking-[0.3em]" style={{ color: colors.textMuted }}>Решения</p>
+          </div>
+
+          <button
+            onClick={() => setActiveTab('vpn')}
+            className={`w-full flex items-center gap-4 px-5 py-4 rounded-xl text-sm font-bold transition-all duration-300 ${activeTab === 'vpn' ? 'text-black' : 'hover:bg-[#1A1E17] hover:text-white'}`}
+            style={{
+              backgroundColor: activeTab === 'vpn' ? colors.primary : 'transparent',
+              color: activeTab === 'vpn' ? '#000' : colors.textSecondary
+            }}
+          >
+            <ShieldCheck size={18} /> Корпоративный VPN
+          </button>
         </nav>
 
         <div className="p-8">
@@ -138,7 +158,15 @@ const App = () => {
           <span className="text-[9px] font-black uppercase tracking-widest">Рост</span>
         </button>
         <button
-          className="flex flex-col items-center gap-1.5 p-2 transition-all duration-300 opacity-30"
+          onClick={() => setActiveTab('vpn')}
+          className="flex flex-col items-center gap-1.5 p-2 transition-all duration-300"
+          style={{ color: activeTab === 'vpn' ? colors.primary : colors.textMuted }}
+        >
+          <ShieldCheck size={20} />
+          <span className="text-[9px] font-black uppercase tracking-widest">VPN</span>
+        </button>
+        <button
+          className="flex flex-col items-center gap-1.5 p-2 transition-all duration-300 opacity-20"
           disabled
         >
           <Lock size={18} />
@@ -399,6 +427,112 @@ const App = () => {
                   style={{ backgroundColor: colors.primary }}
                 >
                   Записаться на разбор проекта <Send size={16} className="md:w-[18px] md:h-[18px]" strokeWidth={2.5} />
+                </a>
+              </footer>
+            </div>
+          )}
+          {/* VPN SECTION */}
+          {activeTab === 'vpn' && (
+            <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 space-y-8 md:space-y-12">
+              <div className="space-y-1">
+                <h2 className="text-3xl md:text-5xl font-black tracking-tighter leading-none">Корпоративный VPN</h2>
+                <p className="font-medium text-sm md:text-lg" style={{ color: colors.textSecondary }}>Безопасный доступ сотрудников к инструментам ИИ</p>
+              </div>
+
+              {/* Top Banner */}
+              <div className="p-8 md:p-12 rounded-[32px] md:rounded-[48px] border relative overflow-hidden" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
+                <div className="absolute top-[-20%] right-[-10%] opacity-[0.03] rotate-12">
+                  <ShieldCheck size={400} />
+                </div>
+
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                  <div className="space-y-6">
+                    <p className="text-lg md:text-2xl font-bold leading-tight" style={{ color: '#d1d5db' }}>
+                      Ваши сотрудники уже используют VPN. Собственный инструмент в организации — это инструмент лояльности и безопасности.
+                    </p>
+                    <div className="flex flex-col gap-4">
+                      <div className="flex items-center gap-3">
+                        <Check size={18} style={{ color: colors.primary }} />
+                        <span className="text-xs md:text-sm font-bold uppercase tracking-widest" style={{ color: colors.textSecondary }}>Развертывание на вашем сервере</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Check size={18} style={{ color: colors.primary }} />
+                        <span className="text-xs md:text-sm font-bold uppercase tracking-widest" style={{ color: colors.textSecondary }}>Приватный доступ (только вы)</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Check size={18} style={{ color: colors.primary }} />
+                        <span className="text-xs md:text-sm font-bold uppercase tracking-widest" style={{ color: colors.textSecondary }}>Нет ограничений по устройствам</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Minimalist Pricing Card */}
+                  <div className="p-8 md:p-10 rounded-3xl border flex flex-col items-center text-center space-y-6" style={{ backgroundColor: colors.bg, borderColor: colors.border }}>
+                    <div className="space-y-1">
+                      <p className="text-[10px] font-black uppercase tracking-[0.2em]" style={{ color: colors.textMuted }}>Настройка</p>
+                      <p className="text-4xl md:text-5xl font-black">9 000 <span className="text-lg md:text-xl font-bold opacity-40">₽</span></p>
+                    </div>
+                    <div className="w-10 h-px" style={{ backgroundColor: colors.border }} />
+                    <div className="space-y-1">
+                      <p className="text-[10px] font-black uppercase tracking-[0.2em]" style={{ color: colors.textMuted }}>Абонентская плата</p>
+                      <p className="text-4xl md:text-5xl font-black text-white">1 300 <span className="text-lg md:text-xl font-bold opacity-40">₽</span></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Value Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  { i: <Server size={24} />, t: "Ваш сервер", d: "Полный контроль над данными и логами доступа. Никаких сторонних вендоров." },
+                  { i: <Users size={24} />, t: "Лояльность", d: "Стимулируйте интерес к ИИ-инструментам, предоставляя готовое решение сотрудникам." },
+                  { i: <Zap size={24} />, t: "До 4 дней", d: "Быстрая настройка под ключ нашими специалистами с полной поддержкой." }
+                ].map((item, idx) => (
+                  <div key={idx} className="p-8 rounded-[32px] border space-y-4" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${colors.primary}10`, color: colors.primary }}>
+                      {item.i}
+                    </div>
+                    <h4 className="font-black text-xl tracking-tight">{item.t}</h4>
+                    <p className="text-sm font-medium leading-relaxed" style={{ color: colors.textSecondary }}>{item.d}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Step-by-Step Roadmap */}
+              <section className="p-8 md:p-12 rounded-[32px] md:rounded-[48px] border space-y-8" style={{ backgroundColor: colors.card, borderColor: colors.border }}>
+                <div className="flex items-center gap-4">
+                  <GitBranch size={24} style={{ color: colors.primary }} />
+                  <h3 className="text-xl md:text-3xl font-black tracking-tight">Дорожная карта</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                  {[
+                    { s: "01", t: "Согласование", d: "Обсуждение ТЗ, выбор сервера и оплата настройки." },
+                    { s: "02", t: "Настройка", d: "Дистанционное развертывание и конфигурация сервера." },
+                    { s: "03", t: "Запуск", d: "Передача инструкций и подключение сотрудников." }
+                  ].map((step, idx) => (
+                    <div key={idx} className="relative z-10 space-y-4">
+                      <span className="text-4xl font-black opacity-10" style={{ color: colors.primary }}>{step.s}</span>
+                      <h5 className="font-black text-lg text-white">{step.t}</h5>
+                      <p className="text-sm font-medium leading-relaxed" style={{ color: colors.textSecondary }}>{step.d}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* Footer CTA */}
+              <footer className="pt-8 md:pt-12 pb-20 md:pb-10 flex flex-col items-center gap-6 px-4">
+                <div className="text-center space-y-2">
+                  <p className="text-sm font-bold" style={{ color: colors.textSecondary }}>Готовы внедрить приватный VPN?</p>
+                </div>
+                <a
+                  href="https://t.me/vl_bar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full md:w-auto px-10 py-5 text-black font-black text-sm rounded-full hover:scale-105 transition-all flex items-center justify-center gap-3 shadow-[0_0_30px_rgba(204,255,0,0.2)]"
+                  style={{ backgroundColor: colors.primary }}
+                >
+                  Заказать настройку VPN <ShieldCheck size={18} strokeWidth={2.5} />
                 </a>
               </footer>
             </div>
